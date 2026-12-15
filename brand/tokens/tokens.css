@@ -1,0 +1,43 @@
+/* LiTS design tokens. Generated from tokens.json. */
+:root {
+  --color-brand-signal-blue: #1D5FA8;
+  --color-brand-deep-blue: #123E70;
+  --color-brand-amber: #E69F00;
+  --color-neutral-graphite: #16191D;
+  --color-neutral-slate: #5A6470;
+  --color-neutral-mist: #D5DBE2;
+  --color-neutral-paper: #F6F7F9;
+  --color-neutral-white: #FFFFFF;
+  --color-text-default: #16191D;
+  --color-text-muted: #5A6470;
+  --color-text-body-secondary: #3B434C;
+  --color-text-on-dark: #FFFFFF;
+  --color-text-on-dark-muted: #A9B2BC;
+  --color-text-link: #1D5FA8;
+  --color-text-link-hover: #123E70;
+  --color-chart-series-1: #1D5FA8;
+  --color-chart-series-2: #E69F00;
+  --color-chart-series-3: #56B4E9;
+  --color-chart-series-4: #009E73;
+  --color-chart-series-5: #CC79A7;
+  --color-chart-grid: #D5DBE2;
+  --color-chart-axis: #5A6470;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 64px;
+  --space-9: 96px;
+}

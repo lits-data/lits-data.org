@@ -1,22 +1,27 @@
 ---
 import { legalLinks, site } from "$lib/site";
+import symbol from "../../brand/logo/symbol/lits-symbol-small.svg?url";
 
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t">
-  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:px-6">
-    <p>
-      © {year} {site.name} · Open Source Hardware
+<footer class="border-t bg-paper">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-slate sm:flex-row sm:px-6">
+    <p class="flex items-center gap-3">
+      <img src={symbol} alt="" width="24" height="24" class="size-6" />
+      © {year} {site.name} contributors
     </p>
     <ul class="flex gap-6">
-      {legalLinks.map((link) => (
-        <li>
-          <a href={link.href} class="hover:text-foreground">
-            {link.label}
-          </a>
-        </li>
-      ))}
+      <li><a href={site.githubUrl} class="hover:text-foreground">GitHub</a></li>
+      {
+        legalLinks.map((link) => (
+          <li>
+            <a href={link.href} class="hover:text-foreground">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
     </ul>
   </div>
 </footer>
