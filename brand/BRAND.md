@@ -119,4 +119,4 @@ Use these for website copy. Check the figures against the current specification 
   - **Repetitions are counted** (run-length encoding).
   - **Small changes are packed tightly:** groups of 8 small differences are packed bit by bit.
   - **Independent blocks:** data is split into blocks (for example 256 bytes, one radio message or flash page), each with a checksum. If something breaks, only one block is lost.
-- **Result:** typically 5–15 % of the size of the raw values, often 2–3× smaller than general-purpose compressors such as zip/deflate, with a few hundred bytes of RAM on the device.
+- **Result** (benchmark in lits-rs, `benchmark/results/results.md`): median 15 % of the size of raw float values across 20 sensor and meter datasets. Smaller than deflate on most of them (17 of 20, typically about 1.5×) and often close to xz, which compresses a whole dataset at once. The Zephyr encoder needs about 3 KB of flash and 328 bytes of RAM for its state, plus the block buffer and 16 bytes per channel.
