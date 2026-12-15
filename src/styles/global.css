@@ -48,6 +48,8 @@
   --color-paper: var(--color-neutral-paper);
   --color-on-dark: var(--color-text-on-dark);
   --color-on-dark-muted: var(--color-text-on-dark-muted);
+  --color-body: var(--color-text-body-secondary);
+  --color-code: #e6eaee; /* code text on Graphite, see brand/BRAND.md */
 
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);

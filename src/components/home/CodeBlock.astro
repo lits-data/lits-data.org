@@ -1,0 +1,14 @@
+---
+interface Props {
+  code: string;
+  /** Accessible label, e.g. the language or what the snippet does */
+  label?: string;
+}
+
+const { code, label } = Astro.props;
+---
+
+<pre
+  class="overflow-x-auto rounded-lg bg-graphite p-4 font-mono text-sm leading-relaxed text-code"
+  aria-label={label}
+><code>{code}</code></pre>

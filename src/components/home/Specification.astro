@@ -1,0 +1,83 @@
+---
+import { ArrowRight, FileText } from "@lucide/svelte";
+import { Badge } from "$lib/components/ui/badge";
+import { Button } from "$lib/components/ui/button";
+import { links } from "$lib/site";
+
+const features = [
+  "Delta-of-delta encoded timestamps and delta encoded values with run-length encoding",
+  "Byte-aligned encoding with optional bit-packed groups for noisy signals",
+  "Integers with base-2 or base-10 scaling, booleans, floats, doubles and UTF-8 strings",
+  "Missing values, vectors (several channels with a shared timestamp) and metadata such as name and unit",
+  "Independent blocks with CRC-32 in files, to recover data after corruption or power loss",
+];
+---
+
+<section id="specification" class="border-t bg-paper">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1fr_1.1fr]">
+    <div>
+      <p class="eyebrow">Specification</p>
+      <h2 class="mt-3 text-[28px] leading-tight font-semibold text-balance">
+        An open format, specified as an Internet-Draft
+      </h2>
+      <p class="mt-4 text-body">
+        The format is written up as an Internet-Draft, aimed at the IETF. It comes with test
+        vectors, so that independent implementations can check that they produce exactly the same
+        bytes.
+      </p>
+      <p class="mt-4 text-body">
+        Files use the extension <code class="font-mono text-[15px]">.lits</code>, and the draft
+        requests the media type <code class="font-mono text-[15px]">application/lits</code>.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href={links.spec} size="lg" class="px-4">
+          Read the draft
+          <ArrowRight aria-hidden="true" />
+        </Button>
+        <Button href={links.specRepo} variant="outline" size="lg" class="px-4">
+          Source and issues
+        </Button>
+      </div>
+    </div>
+
+    <div class="rounded-xl border bg-background p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p class="flex items-center gap-2 font-mono text-sm">
+          <FileText class="size-4 text-signal" aria-hidden="true" />
+          draft-jaeger-lits
+        </p>
+        <Badge variant="outline" class="border-amber font-mono">
+          work in progress
+        </Badge>
+      </div>
+      <p class="mt-4 text-sm text-slate">
+        Not yet submitted to the IETF. The format may still change.
+      </p>
+      <ul class="mt-6 space-y-3 border-t pt-6">
+        {features.map((f) => (
+          <li class="flex gap-3 text-body">
+            <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-signal" aria-hidden="true" />
+            {f}
+          </li>
+        ))}
+      </ul>
+      <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t pt-6 text-sm font-medium">
+        <li>
+          <a href={links.spec} class="text-signal hover:text-deep hover:underline">
+            HTML
+          </a>
+        </li>
+        <li>
+          <a href={links.specText} class="text-signal hover:text-deep hover:underline">
+            Plain text
+          </a>
+        </li>
+        <li>
+          <a href={links.testVectors} class="text-signal hover:text-deep hover:underline">
+            Test vectors
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

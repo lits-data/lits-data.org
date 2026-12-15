@@ -1,5 +1,47 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Features from "~/components/home/Features.astro";
+import Hero from "~/components/home/Hero.astro";
+import HowItWorks from "~/components/home/HowItWorks.astro";
+import Implementations from "~/components/home/Implementations.astro";
+import Results from "~/components/home/Results.astro";
+import Specification from "~/components/home/Specification.astro";
+import Layout from "~/layouts/Layout.astro";
+import { links, site } from "$lib/site";
+
+const siteUrl = Astro.site ?? Astro.url;
+
+// Structured data for search engines and AI systems
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: site.name,
+      alternateName: "Lightweight Time Series",
+      url: siteUrl.href,
+      description: site.description,
+      inLanguage: "en",
+    },
+    {
+      "@type": "TechArticle",
+      name: "LiTS: Lightweight Time Series Format (Internet-Draft)",
+      url: links.spec,
+      inLanguage: "en",
+    },
+    ...[links.rust, links.zephyr].map((codeRepository) => ({
+      "@type": "SoftwareSourceCode",
+      name: codeRepository.split("/").pop(),
+      codeRepository,
+    })),
+  ],
+};
 ---
 
-<Layout />
+<Layout type="website" jsonLd={jsonLd}>
+  <Hero />
+  <Features />
+  <HowItWorks />
+  <Results />
+  <Specification />
+  <Implementations />
+</Layout>

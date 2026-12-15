@@ -1,0 +1,102 @@
+---
+// Flat diagram of the three brand motifs: the trace (measured signal), the deltas
+// (the signal reduced to its changes) and independent blocks (one of them lost).
+
+const samples = [20, 20, 21, 21, 23, 26, 26, 25, 25, 25, 28, 31, 30, 30, 29, 29];
+const x0 = 24;
+const dx = 28.8;
+const x = (i: number) => x0 + i * dx;
+
+// Trace: y range 36 … 116
+const traceY = (v: number) => 116 - (v - 20) * 7;
+const tracePoints = samples.map((v, i) => `${x(i)},${traceY(v)}`).join(" ");
+
+// Deltas around a baseline
+const baseline = 182;
+const deltas = samples.slice(1).map((v, i) => ({ x: x(i + 1), d: v - samples[i] }));
+
+// Blocks: the fourth one is lost (dashed outline, never red)
+const blocks = [0, 1, 2, 3, 4, 5];
+const lost = 3;
+const blockW = 66;
+const blockGap = 8;
+---
+
+<svg viewBox="0 0 480 300" class="h-auto w-full" role="img" aria-labelledby="signal-diagram-title">
+  <title id="signal-diagram-title">
+    A measured signal, the same signal reduced to its changes, and the data split into independent
+    blocks of which one is lost
+  </title>
+
+  <g class="fill-slate font-mono" font-size="13" letter-spacing="0.08em">
+    <text x={x0 - 6} y="20">
+      MEASURED SIGNAL
+    </text>
+    <text x={x0 - 6} y="146">
+      ONLY THE CHANGES
+    </text>
+    <text x={x0 - 6} y="236">
+      INDEPENDENT BLOCKS
+    </text>
+  </g>
+
+  <!-- Trace -->
+  <polyline
+    points={tracePoints}
+    fill="none"
+    class="stroke-amber"
+    stroke-width="3"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />
+  {samples.map((v, i) => (
+    <circle cx={x(i)} cy={traceY(v)} r="3.5" class="fill-signal" />
+  ))}
+
+  <!-- Deltas -->
+  <line
+    x1={x0 - 6}
+    x2={x(samples.length - 1) + 6}
+    y1={baseline}
+    y2={baseline}
+    class="stroke-mist"
+    stroke-width="2"
+  />
+  {deltas.map(({ x: dx, d }) =>
+    d === 0 ? (
+      <circle cx={dx} cy={baseline} r="3" class="fill-mist" />
+    ) : (
+      <rect
+        x={dx - 5}
+        y={d > 0 ? baseline - d * 9 : baseline}
+        width="10"
+        height={Math.abs(d) * 9}
+        rx="2"
+        class="fill-signal"
+      />
+    ),
+  )}
+
+  <!-- Blocks -->
+  {blocks.map((i) => {
+    const bx = x0 - 6 + i * (blockW + blockGap);
+    return i === lost ? (
+      <rect
+        x={bx + 1}
+        y="249"
+        width={blockW - 2}
+        height="38"
+        rx="6"
+        fill="none"
+        class="stroke-slate"
+        stroke-width="1.5"
+        stroke-dasharray="5 4"
+      />
+    ) : (
+      <g>
+        <rect x={bx} y="248" width={blockW} height="40" rx="6" class="fill-signal" />
+        <rect x={bx + blockW - 16} y="256" width="8" height="24" rx="2" class="fill-amber" />
+      </g>
+    );
+  })}
+</svg>

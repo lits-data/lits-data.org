@@ -1,46 +1,26 @@
-# Astro Starter Kit: Basics
+# lits-data.org
 
-```sh
-bun create astro@latest -- --template basics
-```
+Website of [LiTS](https://lits-data.org) (Lightweight Time Series), an open binary format for sensor and measurement data.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Built with [Astro](https://astro.build), [Svelte](https://svelte.dev), [Tailwind CSS](https://tailwindcss.com) and [shadcn-svelte](https://shadcn-svelte.com). It is deployed to GitHub Pages by `.github/workflows/deploy.yml` for every push to `main`.
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Structure
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+brand/                  Brand package: guide (BRAND.md), logo, favicons, fonts and color tokens
+public/                 Static files (favicons, og-image.png, CNAME, robots.txt)
+src/components/home/    Sections of the landing page
+src/lib/site.ts         Site metadata and links to the repositories and the specification
+src/pages/              Landing page, imprint, privacy policy and 404 page
+src/styles/global.css   Brand tokens mapped to the shadcn theme and Tailwind utilities
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Commands
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command               | Action                                           |
-| :-------------------- | :----------------------------------------------- |
-| `bun install`         | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Command         | Action                                       |
+| :-------------- | :------------------------------------------- |
+| `bun install`   | Install dependencies                         |
+| `bun dev`       | Start the dev server at `localhost:4321`     |
+| `bun run build` | Build the site to `./dist/`                  |
+| `bun preview`   | Preview the build locally                    |
+| `bun run check` | Type-check Astro, Svelte and TypeScript code |
